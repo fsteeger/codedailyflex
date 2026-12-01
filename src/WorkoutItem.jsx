@@ -31,7 +31,7 @@ export default class WorkoutItem extends Component {
           <ModalHeader toggle={this.toggle}>{this.state.data.name}</ModalHeader>
           <ModalBody>
             That's how you do it:
-            <iframe src={this.state.data.gifName} width="480" height="405" frameBorder="0" class="giphy-embed" allowFullScreen></iframe><p><a href={this.state.data.gifName}>via GIPHY</a></p>
+            <iframe src={this.state.data.gifName} width="480" height="405" frameBorder="0" className="giphy-embed" title={this.state.data.name} allowFullScreen></iframe><p><a href={this.state.data.gifName}>via GIPHY</a></p>
             <p>This is  
             {" "+this.state.data.difficulty}
              </p>
