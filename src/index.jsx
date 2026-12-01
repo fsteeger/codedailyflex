@@ -1,9 +1,10 @@
 import React from 'react';
 import { generateRandomNumbers } from './helper'
-import { render } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { data } from './exercisesData'
 import { Button, Alert } from 'reactstrap';
 import WorkoutItem from './WorkoutItem';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import './style.css';
 
 
@@ -11,7 +12,6 @@ class DailyFlex extends React.Component {
 
 
   handleClick() {
-    const max = 100;
     this.setState({
       showExercises: 'block',
       showButton: 'none'
@@ -44,14 +44,14 @@ class DailyFlex extends React.Component {
 
   render() {
     return (
-      <div class='container'>
+      <div className='container'>
         <h1>CODE Daily Flex</h1>
-        <Button color="primary" onClick={this.handleClick.bind(this)} style={{ display: this.state.showButton }}
+        <Button color="primary" onClick={this.handleClick} style={{ display: this.state.showButton }}
         >Create Workout</Button>
         <hr />
         <div>
         </div>
-        <div class='workoutList' style={{ display: this.state.showExercises }}>
+        <div className='workoutList' style={{ display: this.state.showExercises }}>
           <Alert color="secondary">
             <h2>Warm up</h2>
             <WorkoutItem workoutData={this.state.warmup}>
@@ -91,4 +91,4 @@ class DailyFlex extends React.Component {
   }
 }
 
-render(<DailyFlex />, document.getElementById('root'));
+createRoot(document.getElementById('root')).render(<DailyFlex />);
